@@ -452,22 +452,6 @@
                     if (!label || !shown) {
                         return;
                     }
-                    // Portfolio, Resume and Contact sit in the bar right above
-                    // their labels (letters centred on letters, less each
-                    // one's trailing letter spacing), so they glide straight
-                    // up. Not in the stacked menu on small screens.
-                    if (label.classList.contains("horizon-link")) {
-                        item.style.position = "relative";
-                        item.style.left = "0px";
-                        if (window.matchMedia("(min-width: 992px)").matches) {
-                            var bar = textBox(item);
-                            var own = textBox(label);
-                            var barSpace = parseFloat(getComputedStyle(item).letterSpacing) || 0;
-                            var ownSpace = parseFloat(getComputedStyle(label).letterSpacing) || 0;
-                            var shift = (own.left + (own.width - ownSpace) / 2) - (bar.left + (bar.width - barSpace) / 2);
-                            item.style.left = shift.toFixed(1) + "px";
-                        }
-                    }
                     var to = textBox(item);
                     var from = textBox(label);
                     var box = item.getBoundingClientRect();
